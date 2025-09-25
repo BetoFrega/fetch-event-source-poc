@@ -1,0 +1,20 @@
+{
+  "name": "fetch-event-source-poc",
+  "version": "1.0.0",
+  "description": "Proof of concept for SSE using @microsoft/fetch-event-source",
+  "workspaces": [
+    "backend"
+  ],
+  "scripts": {
+    "start": "npm run start --workspace=backend",
+    "dev": "npm run dev --workspace=backend",
+    "install:all": "npm install --workspaces"
+  },
+  "keywords": [
+    "sse",
+    "server-sent-events",
+    "fetch-event-source"
+  ],
+  "author": "",
+  "license": "MIT"
+}

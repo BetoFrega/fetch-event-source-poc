@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SSE POC</title>
+</head>
+<body>
+  <h1>Server-Sent Events POC (@microsoft/fetch-event-source)</h1>
+  <p>
+    Demonstration of streaming content from server to client using Server-Sent Events (SSE) with the @microsoft/fetch-event-source library.
+    Native in-browser support for SSE is limited (does not allow custom headers nor POST requests), hence the use of this library.
+  </p>
+  <p>
+    This example allows you to send content in the request body and an additional header. 
+    The server then streams both the body content and the header content character by character.
+  </p>
+  <label for="contentInput">Body Content:</label>
+  <input type="text" id="contentInput" placeholder="Enter content to stream">
+  <label for="headerInput">Header Content:</label>
+  <input type="text" id="headerInput" placeholder="Enter header content">
+  <button onclick="sendContent()">Send and Stream</button>
+  <div id="output" style="margin-top: 20px; border: 1px solid #ccc; padding: 10px; min-height: 100px;"></div>
+
+  <script type="module">
+    import { fetchEventSource } from 'https://unpkg.com/@microsoft/fetch-event-source@2/lib/esm/index.js';
+
+    window.sendContent = function() {
+      const content = document.getElementById('contentInput').value;
+      const headerContent = document.getElementById('headerInput').value;
+      if (!content) {
+        alert('Please enter some content');
+        return;
+      }
+
+      document.getElementById('output').textContent = ''; // Clear previous output
+
+      fetchEventSource('/stream', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Content': headerContent || ''
+        },
+        body: JSON.stringify({ content }),
+        onmessage(event) {
+          document.getElementById('output').innerHTML += event.data;
+        },
+        onerror(err) {
+          console.error('SSE error:', err);
+        }
+      });
+    };
+  </script>
+</body>
+</html>
